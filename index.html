@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi! I have a question...</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fcfcfc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .card {
+            background: white;
+            width: 85%;
+            max-width: 350px;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cat-img { width: 120px; margin-bottom: 20px; transition: 0.3s; }
+        h1 { font-size: 1.3rem; color: #333; margin-bottom: 10px; pointer-events: none; }
+        #sad-text { height: 25px; font-size: 0.9rem; color: #ff758f; font-weight: 500; margin-bottom: 20px; font-style: italic; }
+
+        .btn-group { display: flex; justify-content: center; align-items: center; gap: 15px; }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 15px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        #yes-btn { background-color: #ffb3c1; color: white; z-index: 999; }
+        #no-btn { background-color: #f1f3f5; color: #868e96; position: relative; }
+    </style>
+</head>
+<body onclick="initAudio()"> <div class="card" id="main-card">
+        <img class="cat-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp1ZzRxeGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif">
+        <h1>Mau jadi Valentine aku tahun ini?</h1>
+        <p id="sad-text">Coba klik "Enggak" kalau berani..</p> 
+
+        <div class="btn-group">
+            <button id="yes-btn" onclick="celebrate()">Mau</button>
+            <button id="no-btn" onmouseover="actionNo()" onclick="actionNo()">Enggak</button>
+        </div>
+    </div>
+
+    <audio id="spongebob-music" loop preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/funny-spring-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const sadText = document.getElementById('sad-text');
+        const music = document.getElementById('spongebob-music');
+        let yesSize = 1;
+        let isAudioInitialized = false;
+
+        const sadMessages = [
+            "Tega banget sih.. 🥺", "Yakin mau nolak? 😭", "Nanti aku nangis lho..",
+            "Mikir dulu coba..", "Jahat ih! 🥀", "Plisss? 👉👈"
+        ];
+
+        // Memastikan audio siap saat layar disentuh pertama kali
+        function initAudio() {
+            if (!isAudioInitialized) {
+                music.play().then(() => {
+                    music.pause(); // Hanya pancingan agar browser izinkan audio
+                    isAudioInitialized = true;
+                }).catch(e => console.log("Menunggu interaksi..."));
+            }
+        }
+
+        function actionNo() {
+            // Putar lagu
+            music.play();
+
+            // Besarkan tombol Yes
+            yesSize += 0.35;
+            yesBtn.style.transform = `scale(${yesSize})`;
+
+            // Teks sedih
+            sadText.innerText = sadMessages[Math.floor(Math.random() * sadMessages.length)];
+
+            // Pindahkan tombol No
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            music.pause();
+            document.getElementById('main-card').innerHTML = `
+                <img class="cat-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXp0dWZ4Z3RxdzBqZ3RxdzBqZ3RxdzBqZ3RxdzBqZ3RxdzBqJmRvbmU9dHJ1ZSZjdD1z/v6aOjy0Qo1fIA/giphy.gif">
+                <h1 style="color: #ffb3c1;">Yay! See you! ✨</h1>
+                <p style="color:#888;">Nanti kita janjian ya!</p>
+            `;
+        }
+    </script>
+</body>
+</html>
